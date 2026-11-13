@@ -557,6 +557,16 @@
   padding: 8px 0;
 }
 
+.preorder-note {
+  font-size: 11px;
+  color: #c45486;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  border-left: 2px solid #c45486;
+  padding-left: 10px;
+}
+
 .stock-indicator {
   display: flex;
   align-items: center;

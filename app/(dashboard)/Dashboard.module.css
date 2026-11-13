@@ -1508,7 +1508,10 @@
   }
 
   .left-panel .explore-btn {
-    display: none;
+    display: flex;
+    margin-top: 10px;
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-tagline {

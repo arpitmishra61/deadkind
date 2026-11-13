@@ -54,6 +54,7 @@ export async function POST(request) {
       colourHex: item.colourHex || "",
       images: item.images || [],
       lineTotal: product.price * item.qty,
+      isPreorder: Boolean(product.isPreorder),
     });
   }
 

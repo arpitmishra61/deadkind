@@ -67,11 +67,6 @@ export default function ProductCard({ product, collectionName, coloursMap = {}, 
 
       <div className={styles["card-image"]}>
         {product.isNew && <span className={styles["card-badge"]}>NEW</span>}
-        {hasSale && (
-          <span className={`${styles["card-badge"]} ${styles.sale}`} style={{ left: product.isNew ? 52 : 8 }}>
-            SALE
-          </span>
-        )}
         <button type="button" className={`${styles["card-wish"]} ${wished ? styles.active : ""}`} onClick={handleWish}>
           <HeartIcon />
         </button>

@@ -558,7 +558,7 @@ const BLANK = {
   name: "", price: "", comparePrice: "",
   description: "", material: "", fit: "",
   categoryId: "", subcategoryId: "",
-  hero: false, isArchived: false,
+  hero: false, isArchived: false, isPreorder: false,
   colours: [], sizes: [], images: [], stock: {},
 };
 
@@ -750,6 +750,7 @@ function ProductForm({ product, meta, onSaved, onClose }) {
             <p className={s.sectionLabel}>Flags</p>
             <Toggle checked={form.hero} onChange={(v) => set("hero", v)} label="Hero product (featured on landing)" />
             <Toggle checked={form.isArchived} onChange={(v) => set("isArchived", v)} label="Archived (hidden from shop)" />
+            <Toggle checked={form.isPreorder} onChange={(v) => set("isPreorder", v)} label="Preorder (shows Preorder button instead of Buy Now)" />
           </div>
 
           {/* ── Images ── */}

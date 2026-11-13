@@ -224,14 +224,6 @@ export default function ProductInteractive({ product, colours, sizes, breadcrumb
                 NEW DROP
               </span>
             )}
-            {hasSale && (
-              <span
-                className={`${styles["gallery-badge"]} ${styles.sale}`}
-                style={{ top: 12, left: product.isNew ? 110 : 12 }}
-              >
-                SALE
-              </span>
-            )}
 
             <button type="button" className={`${styles["gallery-nav-btn"]} ${styles["gallery-prev"]}`} onClick={() => changeImage(-1)}>
               ‹
@@ -362,10 +354,16 @@ export default function ProductInteractive({ product, colours, sizes, breadcrumb
             </div>
           </div>
 
-          <div className={styles["stock-indicator"]}>
-            <div className={`${styles["stock-dot"]} ${styles[stockState]}`} />
-            <div className={`${styles["stock-text"]} ${styles[stockState]}`}>{stockLabel}</div>
-          </div>
+          {product.isPreorder ? (
+            <div className={styles["preorder-note"]}>
+              Preorder products will take 2–3 weeks to reach you. We will update you via mail.
+            </div>
+          ) : (
+            <div className={styles["stock-indicator"]}>
+              <div className={`${styles["stock-dot"]} ${styles[stockState]}`} />
+              <div className={`${styles["stock-text"]} ${styles[stockState]}`}>{stockLabel}</div>
+            </div>
+          )}
 
           <div className={styles["cta-row"]}>
             <button
@@ -383,7 +381,7 @@ export default function ProductInteractive({ product, colours, sizes, breadcrumb
               )}
             </button>
             <button type="button" className={styles["btn-buy-now"]} onClick={handleBuyNow}>
-              BUY NOW →
+              {product.isPreorder ? "PREORDER →" : "BUY NOW →"}
             </button>
             <button
               type="button"
@@ -541,7 +539,7 @@ export default function ProductInteractive({ product, colours, sizes, breadcrumb
           style={{ flex: 0.7, background: "none", border: "1px solid var(--accent)", color: "var(--accent)" }}
           onClick={handleBuyNow}
         >
-          BUY NOW
+          {product.isPreorder ? "PREORDER" : "BUY NOW"}
         </button>
       </div>
 

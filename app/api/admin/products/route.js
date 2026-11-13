@@ -36,7 +36,7 @@ export async function POST(request) {
     const body = await request.json();
     const {
       name, price, comparePrice, description, material, fit, weight,
-      categoryId, subcategoryId, hero, isArchived,
+      categoryId, subcategoryId, hero, isArchived, isPreorder,
       colours, sizes, images, stock,
     } = body;
 
@@ -57,6 +57,7 @@ export async function POST(request) {
       subcategoryId,
       hero: Boolean(hero),
       isArchived: Boolean(isArchived),
+      isPreorder: Boolean(isPreorder),
       colours: colours || [],
       sizes: sizes || [],
       images: images || [],
