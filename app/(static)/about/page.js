@@ -172,6 +172,36 @@ export default function AboutPage() {
         </div>
       </div>
 
+      <div className={styles["policy-section"]}>
+        <div className={styles["policy-block"]}>
+          <div className={styles["policy-block-title"]}>/// SHIPPING_</div>
+          <ul className={styles["policy-list"]}>
+            <li>STANDARD DELIVERY: 5–7 WORKING DAYS</li>
+            <li>FREE SHIPPING ON ALL ORDERS</li>
+            <li>SHIPS WITHIN INDIA ONLY</li>
+          </ul>
+        </div>
+
+        <div className={styles["policy-divider"]} />
+
+        <div className={styles["policy-block"]}>
+          <div className={styles["policy-block-title"]}>/// RETURNS &amp; REFUNDS_</div>
+          <ul className={styles["policy-list"]}>
+            <li>RETURNS ACCEPTED WITHIN 6 DAYS OF DELIVERY</li>
+            <li>ITEMS MUST BE UNWORN &amp; IN ORIGINAL PACKAGING</li>
+          </ul>
+          <p className={styles["policy-text"]}>
+            To initiate a return, mail us at{" "}
+            <a href="mailto:contact@deadkind.in?subject=Return request - [order id]" className={styles["policy-link"]}>
+              CONTACT@DEADKIND.IN
+            </a>{" "}
+            with the subject <span className={styles["policy-mono"]}>&quot;Return request - [order id]&quot;</span>.
+            All communication regarding your return will happen in that same mail chain — please mention the reason
+            and any other details in your first mail.
+          </p>
+        </div>
+      </div>
+
       <div className={styles["collections-section"]}>
         <div className={styles["collections-section-title"]}>OUR COLLECTIONS_</div>
         <div className={styles["collections-grid"]}>

@@ -37,7 +37,7 @@ function findSubIdByName(subcategories, name) {
   return subcategories.find((s) => (s.name || "").toUpperCase().trim() === target)?.id || null;
 }
 
-export default function DashboardHome({ subcategories, initialTheme, initialProducts }) {
+export default function DashboardHome({ subcategories, initialTheme }) {
   const [activeTheme, setActiveTheme] = useState(initialTheme);
   const [cartCount, setCartCount] = useState(0);
   const stageRef = useRef(null);
@@ -55,10 +55,8 @@ export default function DashboardHome({ subcategories, initialTheme, initialProd
     }
   }
 
-  const piecesCount = initialProducts.length;
-
   return (
-    <div className={`dashboard-theme theme-${activeTheme}`}>
+    <div className={`dashboard-theme theme-${activeTheme} ${styles.pageWrap}`}>
       <div className={`${styles.corner} ${styles["corner-tl"]}`} />
       <div className={`${styles.corner} ${styles["corner-tr"]}`} />
       <div className={`${styles.corner} ${styles["corner-bl"]}`} />
@@ -157,48 +155,6 @@ export default function DashboardHome({ subcategories, initialTheme, initialProd
 
         </div>
 
-        {/* RIGHT PANEL */}
-        <div className={styles["right-panel"]}>
-          <div className={styles["panel-box"]}>
-            <div className={styles["panel-hdr"]}>
-              <span>COLLECTION DATA</span>
-              <span className={styles["panel-num"]}>02</span>
-            </div>
-            <div className={styles["data-row"]}>
-              <span>PIECES</span>
-              <span className={styles["data-val"]}>{piecesCount || "—"}</span>
-            </div>
-            <div className={styles["data-row"]}>
-              <span>RELEASE DATE</span>
-              <span className={`${styles["data-val"]} ${styles.acc}`}>05.24.25</span>
-            </div>
-            <div className={styles["data-row"]}>
-              <span>LOCATION</span>
-              <span className={styles["data-val"]}>EARTH (TEMP)</span>
-            </div>
-            <div className={styles["data-row"]}>
-              <span>STATUS</span>
-              <span className={styles["data-val"]}>FOR THOSE WHO DONT FIT</span>
-            </div>
-            <Link href="/collection" className={styles["view-link"]}>
-              VIEW ALL PRODUCTS <span style={{ color: "var(--acid-yellow)" }}>→</span>
-            </Link>
-          </div>
-          {/* <div className={styles["panel-box"]}>
-            <div className={styles["join-title"]}>JOIN THE FREQUENCY_</div>
-            <div className={styles["join-text"]}>
-              Get early access, secret drops
-              <br />
-              and exclusive chaos.
-            </div>
-            <div className={styles["email-row"]}>
-              <input type="email" placeholder="ENTER EMAIL" />
-              <button type="button" className={styles["email-sub"]}>
-                →
-              </button>
-            </div>
-          </div> */}
-        </div>
       </div>
 
       {/* <div className={styles["float-actions"]}>
@@ -211,14 +167,16 @@ export default function DashboardHome({ subcategories, initialTheme, initialProd
         </button>
       </div> */}
 
-      {/* BOTTOM BAR */}
-      <div className={styles["bottom-bar"]}>
-        <div className={styles["bottom-status"]}>
-          <div>DK-2050 &nbsp;+&nbsp; ▌▌▌▌▌▌▌▌ &nbsp;UNKNOWN SIGNAL</div>
-          <div className={styles["bs-center"]}>DEAD INSIDE. ALIVE ANYWAY.</div>
-          <div>© DEADKIND 2050 &nbsp; ALL RIGHTS REBELLED.</div>
-        </div>
-      </div>
+      {/* FOOTER */}
+      <footer className={styles["site-footer"]}>
+        <div className={styles["site-footer-brand"]}>DEAD&apos;KIND — DK-2050</div>
+        <nav className={styles["site-footer-nav"]}>
+          <Link href="/collection" className={styles["site-footer-link"]}>SHOP</Link>
+          <Link href="/about" className={styles["site-footer-link"]}>ABOUT</Link>
+          <Link href="/contact" className={styles["site-footer-link"]}>CONTACT</Link>
+        </nav>
+        <div className={styles["site-footer-copy"]}>© DEADKIND 2050 &nbsp; ALL RIGHTS REBELLED.</div>
+      </footer>
     </div>
   );
 }

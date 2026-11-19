@@ -14,6 +14,16 @@ const SORT_OPTIONS = [
   { value: "name-asc", label: "NAME A–Z" },
 ];
 
+const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL", "2XL", "3XL"];
+const sizeSort = ([, a], [, b]) => {
+  const ai = SIZE_ORDER.indexOf(a.toUpperCase());
+  const bi = SIZE_ORDER.indexOf(b.toUpperCase());
+  if (ai !== -1 && bi !== -1) return ai - bi;
+  if (ai !== -1) return -1;
+  if (bi !== -1) return 1;
+  return a.localeCompare(b);
+};
+
 const roundDown50 = (n) => Math.floor(n / 50) * 50;
 const roundUp50 = (n) => Math.ceil(n / 50) * 50;
 
@@ -165,18 +175,28 @@ export default function CollectionBrowser({
   const categoryCounts = useMemo(() => {
     const map = {};
     categories.forEach((cat) => {
-      map[cat.id] = cat.id === "all" ? products.length : products.filter((p) => p.categoryId === cat.id).length;
+      let list = cat.id === "all" ? [...products] : products.filter((p) => p.categoryId === cat.id);
+      if (selectedCollections.length) list = list.filter((p) => selectedCollections.includes(p.subcategoryId));
+      if (selectedSizes.length) list = list.filter((p) => (p.sizes || []).some((id) => selectedSizes.includes(id)));
+      if (selectedColours.length) list = list.filter((p) => (p.colours || []).some((id) => selectedColours.includes(id)));
+      list = list.filter((p) => (p.price || 0) >= priceRange[0] && (p.price || 0) <= priceRange[1]);
+      map[cat.id] = list.length;
     });
     return map;
-  }, [categories, products]);
+  }, [categories, products, selectedCollections, selectedSizes, selectedColours, priceRange]);
 
   const collectionCounts = useMemo(() => {
     const map = {};
     subcategories.forEach((col) => {
-      map[col.id] = products.filter((p) => p.subcategoryId === col.id).length;
+      let list = products.filter((p) => p.subcategoryId === col.id);
+      if (activeCategory !== "all") list = list.filter((p) => p.categoryId === activeCategory);
+      if (selectedSizes.length) list = list.filter((p) => (p.sizes || []).some((id) => selectedSizes.includes(id)));
+      if (selectedColours.length) list = list.filter((p) => (p.colours || []).some((id) => selectedColours.includes(id)));
+      list = list.filter((p) => (p.price || 0) >= priceRange[0] && (p.price || 0) <= priceRange[1]);
+      map[col.id] = list.length;
     });
     return map;
-  }, [subcategories, products]);
+  }, [subcategories, products, activeCategory, selectedSizes, selectedColours, priceRange]);
 
   function selectCategory(id) {
     setActiveCategory(id);
@@ -277,7 +297,7 @@ export default function CollectionBrowser({
       </FilterBlock>
       <FilterBlock label="SIZE" open={openBlocks.size} onToggle={() => toggleBlock("size")}>
         <div className={styles["size-grid"]}>
-          {Object.entries(sizes).map(([id, name]) => (
+          {Object.entries(sizes).sort(sizeSort).map(([id, name]) => (
             <button
               key={id}
               type="button"

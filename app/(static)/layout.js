@@ -1,4 +1,4 @@
-import StaticFooter from "@/components/static/StaticFooter";
+import ShopFooter from "@/components/shop/ShopFooter";
 import StaticHeader from "@/components/static/StaticHeader";
 import { bebasNeue, rajdhani, shareTechMono } from "@/lib/fonts";
 import "@/styles/shop-theme.css";
@@ -12,7 +12,7 @@ export default function StaticLayout({ children }) {
       <div className={styles.outer}>
         <div className={styles["main-content"]}>{children}</div>
       </div>
-      <StaticFooter />
+      <ShopFooter />
     </div>
   );
 }

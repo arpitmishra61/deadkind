@@ -1,3 +1,4 @@
+import ShopFooter from "@/components/shop/ShopFooter";
 import ShopHeader from "@/components/shop/ShopHeader";
 import { bebasNeue, rajdhani, shareTechMono } from "@/lib/fonts";
 import "@/styles/shop-theme.css";
@@ -9,6 +10,7 @@ export default function ShopLayout({ children }) {
       <div className={styles.scanline} />
       <ShopHeader />
       {children}
+      <ShopFooter />
     </div>
   );
 }
