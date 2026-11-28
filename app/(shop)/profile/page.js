@@ -1,4 +1,3 @@
-import ShopFooter from "@/components/shop/ShopFooter";
 import { getCurrentUser } from "@/lib/auth";
 import { getOrdersForUser } from "@/lib/data/orders";
 import { getUserProfile } from "@/lib/data/users";
@@ -18,7 +17,6 @@ export default async function ProfilePage() {
     return (
       <>
         <AuthForms />
-        <ShopFooter />
       </>
     );
   }
@@ -34,7 +32,6 @@ export default async function ProfilePage() {
   return (
     <>
       <ProfileView user={{ email: user.email, uid: user.uid }} profile={profile} orders={orders} stats={stats} />
-      <ShopFooter />
     </>
   );
 }

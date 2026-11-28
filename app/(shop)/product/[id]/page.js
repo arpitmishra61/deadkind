@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import ShopFooter from "@/components/shop/ShopFooter";
 import { getColours, getSizes } from "@/lib/data/lookups";
 import { getProductById, getRelatedProducts } from "@/lib/data/products";
 import { getSubcategories } from "@/lib/data/subcategories";
@@ -39,7 +38,6 @@ export default async function ProductPage({ params }) {
         breadcrumbCategory={breadcrumbCategory}
         related={related}
       />
-      <ShopFooter />
     </>
   );
 }

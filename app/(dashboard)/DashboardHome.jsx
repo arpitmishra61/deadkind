@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import ImgWithFallback from "@/components/common/ImgWithFallback";
 import { apiGet } from "@/lib/apiClient";
+import { formatPriceINR } from "@/lib/format";
 import DashboardHeader from "./DashboardHeader";
 import OrbitCanvas from "./OrbitCanvas";
 import styles from "./Dashboard.module.css";
@@ -37,7 +38,32 @@ function findSubIdByName(subcategories, name) {
   return subcategories.find((s) => (s.name || "").toUpperCase().trim() === target)?.id || null;
 }
 
-export default function DashboardHome({ subcategories, initialTheme }) {
+function RecommendedPicks({ recommended, className }) {
+  if (!recommended?.products?.length) return null;
+  return (
+    <section className={className} aria-label={recommended.title}>
+      <div className={styles["rec-title"]}>{recommended.title}</div>
+      <div className={styles["rec-grid"]}>
+        {recommended.products.map((p, i) => (
+          <Link key={p.id} href={`/product/${p.id}`} className={`${styles["rec-card"]} ${styles[`rec-pos-${i}`]}`}>
+            <div className={styles["rec-img"]}>
+              {p.image ? (
+                <ImgWithFallback src={p.image} alt={p.name} loading="lazy" />
+              ) : null}
+            </div>
+            <div className={styles["rec-name"]}>{p.name}</div>
+            <div className={styles["rec-price"]}>
+              {formatPriceINR(p.price)}
+              {p.comparePrice > p.price && <span className={styles["rec-compare"]}>{formatPriceINR(p.comparePrice)}</span>}
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DashboardHome({ subcategories, initialTheme, recommended }) {
   const [activeTheme, setActiveTheme] = useState(initialTheme);
   const [cartCount, setCartCount] = useState(0);
   const stageRef = useRef(null);
@@ -133,7 +159,7 @@ export default function DashboardHome({ subcategories, initialTheme }) {
           <OrbitCanvas stageRef={stageRef} />
           <div className={styles["floor-glow"]} />
           <div className={styles["floor-reflect"]} />
-          <div className={styles["model-wrap"]}>
+          <div className={`${styles["model-wrap"]} ${recommended?.products?.length ? styles.blurred : ""}`}>
             <ImgWithFallback src="/model.png" alt="model" className={styles["model-img"]} />
           </div>
 
@@ -153,8 +179,10 @@ export default function DashboardHome({ subcategories, initialTheme }) {
             </Link>
           </div>
 
+          <RecommendedPicks recommended={recommended} className={styles["rec-desktop"]} />
         </div>
 
+        <RecommendedPicks recommended={recommended} className={styles["rec-mobile"]} />
       </div>
 
       {/* <div className={styles["float-actions"]}>

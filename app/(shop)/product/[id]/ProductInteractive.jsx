@@ -24,11 +24,6 @@ const CartIcon = () => (
     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
   </svg>
 );
-const HeartIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-  </svg>
-);
 
 function getActiveImages(product, colours, selectedColour) {
   const colourName = colours[selectedColour]?.name;
@@ -45,7 +40,6 @@ export default function ProductInteractive({ product, colours, sizes, breadcrumb
   const [qty, setQty] = useState(1);
   const [imageIdx, setImageIdx] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const [wished, setWished] = useState(false);
   const [added, setAdded] = useState(false);
   const [openAcc, setOpenAcc] = useState({ desc: true, details: false, shipping: false, returns: false, care: false });
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
@@ -382,16 +376,6 @@ export default function ProductInteractive({ product, colours, sizes, breadcrumb
             </button>
             <button type="button" className={styles["btn-buy-now"]} onClick={handleBuyNow}>
               {product.isPreorder ? "PREORDER →" : "BUY NOW →"}
-            </button>
-            <button
-              type="button"
-              className={`${styles["btn-wishlist"]} ${wished ? styles.active : ""}`}
-              onClick={() => {
-                setWished((w) => !w);
-                showToast(wished ? "♡ REMOVED FROM WISHLIST" : "♥ ADDED TO WISHLIST");
-              }}
-            >
-              <HeartIcon />
             </button>
           </div>
 

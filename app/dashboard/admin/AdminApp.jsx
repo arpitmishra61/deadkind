@@ -89,6 +89,7 @@ const TABS = [
   { id: "orders",     label: "Orders",      icon: "◉" },
   { id: "categories", label: "Categories",  icon: "◫" },
   { id: "meta",       label: "Meta",        icon: "◐" },
+  { id: "recommended", label: "Home Picks",  icon: "★" },
   { id: "messages",   label: "Messages",    icon: "◎" },
 ];
 
@@ -1492,6 +1493,93 @@ function MetaTab() {
   );
 }
 
+// ── Home page recommended products ─────────────────────────────────────────────
+
+function RecommendedTab() {
+  const [products, setProducts] = useState([]);
+  const [title, setTitle] = useState("");
+  const [slots, setSlots] = useState(["", "", ""]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    Promise.all([api("/api/admin/recommended"), api("/api/admin/products")])
+      .then(([r, p]) => {
+        setProducts((p.products || []).filter((x) => !x.isArchived));
+        setTitle(r.config?.title || "");
+        const ids = r.config?.productIds || [];
+        setSlots([ids[0] || "", ids[1] || "", ids[2] || ""]);
+      })
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  function setSlot(i, id) {
+    setSaved(false);
+    setSlots((prev) => prev.map((v, idx) => (idx === i ? id : v)));
+  }
+
+  async function save() {
+    const chosen = slots.filter(Boolean);
+    if (new Set(chosen).size !== chosen.length) {
+      setError("Each slot must be a different product");
+      return;
+    }
+    setSaving(true);
+    setError("");
+    try {
+      const d = await api("/api/admin/recommended", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title.trim(), productIds: chosen }),
+      });
+      setTitle(d.config.title);
+      setSaved(true);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (loading) return <div className={s.loading}>Loading…</div>;
+
+  return (
+    <>
+      <div className={s.pageHeader}><h1 className={s.pageTitle}>Home Page Picks</h1></div>
+      {error && <div className={`${s.alert} ${s.alertError}`}>{error}</div>}
+      {saved && <div className={`${s.alert} ${s.alertSuccess}`}>Saved — the home page is updated.</div>}
+      <div className={s.catBox} style={{ maxWidth: 520 }}>
+        <div className={s.formGroup}>
+          <label className={s.label}>Section title</label>
+          <input
+            className={s.input}
+            value={title}
+            maxLength={40}
+            placeholder="RECOMMENDED"
+            onChange={(e) => { setTitle(e.target.value); setSaved(false); }}
+          />
+        </div>
+        {slots.map((id, i) => (
+          <div key={i} className={s.formGroup}>
+            <label className={s.label}>Product {i + 1}</label>
+            <select className={s.select} value={id} onChange={(e) => setSlot(i, e.target.value)}>
+              <option value="">— none —</option>
+              {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+          </div>
+        ))}
+        <p style={{ color: "#94a3b8", fontSize: 12, marginBottom: 12 }}>
+          Shown on the home page (desktop and mobile). Leave all slots empty to hide the section.
+        </p>
+        <button className={s.btn} onClick={save} disabled={saving}>{saving ? "Saving…" : "Save"}</button>
+      </div>
+    </>
+  );
+}
+
 // ── Messages ───────────────────────────────────────────────────────────────────
 
 function MessagesTab() {
@@ -1568,6 +1656,7 @@ export default function AdminApp({ initialAuth }) {
         {tab === "orders"     && <OrdersTab />}
         {tab === "categories" && <CategoriesTab />}
         {tab === "meta"       && <MetaTab />}
+        {tab === "recommended" && <RecommendedTab />}
         {tab === "messages"   && <MessagesTab />}
       </main>
     </div>

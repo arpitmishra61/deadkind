@@ -656,46 +656,9 @@
   background: #d4659a;
   border-color: #d4659a;
 }
-.btn-wishlist {
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  background: none;
-  border: 1px solid var(--border-mid);
-  color: var(--text-dim);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-.btn-wishlist:hover,
-.btn-wishlist.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-dim);
-}
-.btn-wishlist svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-.btn-wishlist.active svg {
-  fill: rgba(196, 84, 134, 0.4);
-  stroke: var(--accent);
-}
 @media (max-width: 767px) {
   .cta-row {
     flex-direction: column;
-    gap: 8px;
-  }
-  .btn-wishlist {
-    width: 100%;
-    height: 44px;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
     gap: 8px;
   }
 }

@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import ImgWithFallback from "@/components/common/ImgWithFallback";
-import ShopFooter from "@/components/shop/ShopFooter";
 import { apiGet } from "@/lib/apiClient";
 import { clearCart, getCart, removeItem, setCart, updateQty } from "@/lib/cart";
 import { formatPriceINR } from "@/lib/format";
@@ -135,7 +134,6 @@ export default function CartPage() {
         <div className={styles["cart-empty"]}>
           <div className={styles.big}>LOADING CART...</div>
         </div>
-        <ShopFooter />
       </div>
     );
   }
@@ -148,7 +146,6 @@ export default function CartPage() {
           <p>{error}</p>
           <Link href="/">← BACK TO SHOP</Link>
         </div>
-        <ShopFooter />
       </div>
     );
   }
@@ -408,8 +405,6 @@ export default function CartPage() {
           </div>
         </div>
       </div>
-
-      <ShopFooter />
 
       <div className={`${styles["confirm-overlay"]} ${confirmOpen ? styles.show : ""}`} onClick={(e) => e.target === e.currentTarget && setConfirmOpen(false)}>
         <div className={styles["confirm-box"]}>

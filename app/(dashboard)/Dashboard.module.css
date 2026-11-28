@@ -679,6 +679,14 @@
   justify-content: center;
 }
 
+/* desktop only: soften the model so the recommended cards stand out (only when there are cards to show) */
+@media (min-width: 769px) {
+  .model-wrap.blurred {
+    filter: blur(6px) brightness(0.8);
+    transform: scale(1.04);
+  }
+}
+
 .model-img {
   height: 100%;
   width: 100%;
@@ -704,6 +712,155 @@
 /* mobile-only overlays — hidden on desktop */
 .mob-hero-label,
 .mob-banner-bar {
+  display: none;
+}
+
+/* RECOMMENDED PICKS (configurable from admin → Home Picks) */
+.rec-title {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--bone-white);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.rec-card {
+  display: block;
+  background: rgba(9, 9, 12, 0.92);
+  border: 1px solid var(--border2);
+  padding: 6px;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.rec-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.rec-img {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  background: #0d0d12;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.rec-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rec-name {
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--bone-white);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.rec-price {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bone-white);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+.rec-compare {
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--gray);
+  text-decoration: line-through;
+}
+
+/* desktop: three cards laid over the model stage (positions are % of the stage so they scale) */
+.rec-desktop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.rec-desktop .rec-title {
+  position: absolute;
+  left: 8.5%;
+  top: calc(38% - 40px);
+  margin: 0;
+  padding: 6px 10px;
+  font-size: clamp(10px, 0.95vw, 14px);
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rec-desktop .rec-grid {
+  display: contents;
+}
+
+.rec-desktop .rec-card {
+  position: absolute;
+  top: 38%;
+  bottom: 12%;
+  width: 17.5%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.rec-desktop .rec-pos-0 { left: 8.5%; }
+.rec-desktop .rec-pos-1 { left: 35%; }
+.rec-desktop .rec-pos-2 { left: 65%; }
+
+.rec-desktop .rec-img {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin-bottom: 8px;
+}
+
+.rec-desktop .rec-name {
+  font-size: clamp(9px, 0.85vw, 13px);
+  letter-spacing: 1px;
+}
+
+.rec-desktop .rec-price {
+  font-size: clamp(14px, 1.3vw, 20px);
+  margin-top: 4px;
+}
+
+.rec-desktop .rec-compare {
+  font-size: clamp(10px, 0.9vw, 13px);
+}
+
+/* mobile: its own block under the hero (see media query) */
+.rec-mobile {
   display: none;
 }
 
@@ -1394,8 +1551,35 @@
     color: var(--void-black);
   }
 
-  .left-panel {
+  .rec-desktop {
+    display: none;
+  }
+
+  .rec-mobile {
+    display: block;
     order: 2;
+    padding: 14px 14px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rec-mobile .rec-title {
+    text-align: center;
+  }
+
+  .rec-mobile .rec-card {
+    padding: 5px;
+  }
+
+  .rec-mobile .rec-price {
+    font-size: 13px;
+  }
+
+  .rec-mobile .rec-grid {
+    margin-bottom: 14px;
+  }
+
+  .left-panel {
+    order: 3;
     border-right: none;
     border-bottom: 1px solid var(--border);
     padding: 14px 14px 16px;

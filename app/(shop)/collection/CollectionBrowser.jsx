@@ -115,7 +115,6 @@ export default function CollectionBrowser({
   const [selectedColours, setSelectedColours] = useState([]);
   const [sort, setSort] = useState("featured");
   const [view, setView] = useState("grid");
-  const [wishlist, setWishlist] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const perPage = 48;
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
@@ -214,9 +213,6 @@ export default function CollectionBrowser({
   function toggleColour(id) {
     setCurrentPage(1);
     setSelectedColours((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  }
-  function toggleWish(id) {
-    setWishlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
   function toggleBlock(key) {
     setOpenBlocks((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -471,8 +467,6 @@ export default function CollectionBrowser({
                 product={p}
                 collectionName={subcategoryName(p.subcategoryId)}
                 coloursMap={colours}
-                wished={wishlist.includes(p.id)}
-                onToggleWish={toggleWish}
               />
             ))
           )}

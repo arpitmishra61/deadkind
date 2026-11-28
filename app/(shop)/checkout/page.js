@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ImgWithFallback from "@/components/common/ImgWithFallback";
-import ShopFooter from "@/components/shop/ShopFooter";
 import { apiPost } from "@/lib/apiClient";
 import { clearCart, getCart } from "@/lib/cart";
 import { formatPriceINR } from "@/lib/format";
@@ -254,7 +253,6 @@ export default function CheckoutPage() {
           <p>NOTHING TO CHECKOUT. GO GRAB SOMETHING.</p>
           <Link href="/">← BACK TO SHOP</Link>
         </div>
-        <ShopFooter />
       </div>
     );
   }
@@ -556,8 +554,6 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
-
-      <ShopFooter />
 
       <div className={`${styles["processing-overlay"]} ${phase === "processing" ? styles.show : ""}`}>
         <div className={styles["processing-spinner"]} />
