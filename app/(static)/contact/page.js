@@ -76,11 +76,11 @@ export default function ContactPage() {
             <div className={styles["map-box-footer"]}>
               <div className={styles["map-stat"]}>
                 <div className={styles["map-stat-key"]}>LAT</div>
-                <div className={styles["map-stat-val"]}>33.6883° N</div>
+                <div className={styles["map-stat-val"]}>28.4180° N</div>
               </div>
               <div className={styles["map-stat"]}>
                 <div className={styles["map-stat-key"]}>LONG</div>
-                <div className={styles["map-stat-val"]}>73.0479° E</div>
+                <div className={styles["map-stat-val"]}>76.9105° E</div>
               </div>
               <div className={styles["map-stat"]}>
                 <div className={styles["map-stat-key"]}>ORIGIN</div>

@@ -141,9 +141,9 @@ export default function DashboardHome({ subcategories, initialTheme, recommended
             </div>
             <div className={styles["sys-coords"]}>
               <div>
-                33.6883° N
+                28.4180° N
                 <br />
-                73.0479° E
+                76.9105° E
               </div>
               <div>
                 VER. 2.0.5
